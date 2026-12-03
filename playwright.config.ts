@@ -1,0 +1,33 @@
+import { defineConfig } from '@playwright/test';
+
+/**
+ * Playwright settings. See https://playwright.dev/docs/test-configuration
+ */
+export default defineConfig({
+  testDir: './tests',
+
+  // All API tests share one wallet server and reset it before every test,
+  // so they must run one after another, not in parallel.
+  fullyParallel: false,
+  workers: 1,
+
+  // Fail on CI if a test.only was left in the code by mistake
+  forbidOnly: !!process.env.CI,
+
+  // No retries: the wallet mock is deterministic, a retry would only hide a real bug
+  retries: 0,
+
+  // 'list' prints every test in the terminal, 'html' builds a report (npx playwright show-report)
+  reporter: [['list'], ['html', { open: 'never' }]],
+
+  projects: [
+    {
+      name: 'api',
+      testDir: './tests/api',
+      use: {
+        // The wallet address; CI or another machine can change it with WALLET_URL
+        baseURL: process.env.WALLET_URL ?? 'http://localhost:8080',
+      },
+    },
+  ],
+});
