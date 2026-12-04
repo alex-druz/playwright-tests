@@ -1,0 +1,61 @@
+name: playwright
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  api-tests:
+    name: API tests (Playwright)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get the tests
+        uses: actions/checkout@v7
+
+      - name: Get the wallet mock
+        uses: actions/checkout@v7
+        with:
+          repository: alex-druz/igaming-wallet-mock
+          path: wallet
+
+      - name: Set up Python for the wallet
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Start the wallet in the background
+        run: |
+          python wallet/wallet_mock.py &
+          for i in $(seq 1 10); do
+            curl -sf http://localhost:8080/health && exit 0
+            sleep 1
+          done
+          echo "Wallet did not start" && exit 1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      # npm ci installs exactly the versions from package-lock.json
+      - name: Install packages
+        run: npm ci
+
+      # Playwright runs TypeScript without checking types, so check them separately
+      - name: Check types
+        run: npm run typecheck
+
+      - name: Run the tests
+        run: npm test
+
+      # The HTML report is saved even when tests fail, to see what went wrong
+      - name: Save the HTML report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14
