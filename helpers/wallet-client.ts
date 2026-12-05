@@ -14,6 +14,7 @@ export interface CallOptions {
   timestamp?: string; // sign with this timestamp instead of "now"
   signature?: string; // send this signature instead of the right one
   headers?: Record<string, string>; // extra headers, e.g. X-Simulate
+  timeout?: number; // give up after this many ms, like a provider does (Playwright's default is 30 s)
 }
 
 /** What every call returns: HTTP status + the JSON body */
@@ -43,6 +44,7 @@ export class WalletClient {
         'X-Signature': signature,
         ...options.headers,
       },
+      timeout: options.timeout,
     });
 
     return { status: response.status(), body: await response.json() };
