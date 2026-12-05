@@ -30,4 +30,15 @@ test.describe('Bets', () => {
     expect(retry.body.error).toBe(0);
     expect(retry.body.balance).toBe(98); // still 98, not 96
   });
+
+  test('a bet bigger than the balance is rejected', async ({ wallet }) => {
+    // player-1002 has only 3 EUR
+    const bet = { playerId: 'player-1002', roundId: 'round-1', transactionId: 'round-1-bet', amount: 50 };
+
+    const result = await wallet.call('/wallet/bet', bet);
+
+    expect(result.status).toBe(200);
+    expect(result.body.error).toBe(1); // Insufficient funds
+    expect(result.body.balance).toBe(3);
+  });
 });
