@@ -1,4 +1,4 @@
-import { defineConfig } from '@playwright/test';
+import { defineConfig, devices } from '@playwright/test';
 
 /**
  * Playwright settings. See https://playwright.dev/docs/test-configuration
@@ -27,6 +27,19 @@ export default defineConfig({
       use: {
         // The wallet address; CI or another machine can change it with WALLET_URL
         baseURL: process.env.WALLET_URL ?? 'http://localhost:8080',
+      },
+    },
+    {
+      name: 'ui',
+      testDir: './tests/ui',
+      use: {
+        // A desktop Chrome window: screen size, user agent and so on
+        ...devices['Desktop Chrome'],
+        // A public demo shop made for practising UI automation
+        baseURL: 'https://www.saucedemo.com',
+        // The shop marks its elements with data-test="...", so page.getByTestId('username')
+        // finds <input data-test="username">
+        testIdAttribute: 'data-test',
       },
     },
   ],
