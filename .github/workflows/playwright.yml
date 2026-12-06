@@ -6,8 +6,8 @@ on:
   pull_request:
 
 jobs:
-  api-tests:
-    name: API tests (Playwright)
+  tests:
+    name: API and UI tests (Playwright)
     runs-on: ubuntu-latest
 
     steps:
@@ -47,6 +47,10 @@ jobs:
       # Playwright runs TypeScript without checking types, so check them separately
       - name: Check types
         run: npm run typecheck
+
+      # The UI tests need a real browser; --with-deps also installs the Linux libraries it needs
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
 
       - name: Run the tests
         run: npm test
