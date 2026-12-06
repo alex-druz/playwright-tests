@@ -33,7 +33,7 @@ test.describe('Login', () => {
     const loginPage = new LoginPage(page);
 
     await loginPage.open();
-    await loginPage.login('locked_out_user', 'PASSWORD');
+    await loginPage.login('locked_out_user', PASSWORD);
 
     await expect(loginPage.error).toContainText('Sorry, this user has been locked out');
     await expect(page).not.toHaveURL(/inventory\.html/);
