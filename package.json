@@ -1,7 +1,7 @@
 {
   "name": "playwright-tests",
   "version": "1.0.0",
-  "description": "Playwright tests in TypeScript: API tests for an iGaming wallet",
+  "description": "Playwright tests in TypeScript: API tests for an iGaming wallet and UI tests with Page Objects",
   "scripts": {
     "test": "playwright test",
     "test:api": "playwright test --project=api",
