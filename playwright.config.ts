@@ -40,6 +40,11 @@ export default defineConfig({
         // The shop marks its elements with data-test="...", so page.getByTestId('username')
         // finds <input data-test="username">
         testIdAttribute: 'data-test',
+        // Evidence for failed tests only (passed tests leave nothing behind).
+        // All three are attached to the test in the HTML report.
+        screenshot: 'only-on-failure', // the page at the moment the test failed
+        video: 'retain-on-failure', // a recording of the whole test
+        trace: 'retain-on-failure', // every step with DOM snapshots, network and console: open in the Trace Viewer
       },
     },
   ],
