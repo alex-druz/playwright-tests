@@ -128,9 +128,9 @@ The wallet address can be changed with `WALLET_URL` (default `http://localhost:8
 
 ## CI
 
-On every push and pull request, [GitHub Actions](.github/workflows/playwright.yml) gets this repo and the
-wallet mock, starts the wallet, checks types, installs Chromium and runs all the tests. The wallet is always taken from its latest
-`main`, so every run also checks the current version of the wallet. The HTML report is saved under
+On every push and pull request, and every Monday morning, [GitHub Actions](.github/workflows/playwright.yml)
+gets this repo and the wallet mock, starts the wallet, checks types, installs Chromium and runs all the tests.
+The wallet is always taken from its latest `main`, so every run also checks the current version of the wallet. The HTML report is saved under
 **Artifacts** of the run for 14 days. For a failed UI test it holds the screenshot, the video and the
 trace: download it and open it with `npx playwright show-report <folder>`.
 
